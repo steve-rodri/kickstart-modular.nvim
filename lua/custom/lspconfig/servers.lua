@@ -7,14 +7,39 @@ M.setup = function()
     ensure_installed = {
       'lua_ls',
       'stylua',
+      'tailwindcss-language-server',
     },
   }
 
   require('mason-lspconfig').setup {
     ensure_installed = {
       'lua_ls',
+      'tailwindcss',
     },
   }
+
+  -- Configure Tailwind CSS LSP with enhanced class function support for cn/clsx
+  vim.lsp.config('tailwindcss', {
+    settings = {
+      tailwindCSS = {
+        classAttributes = {
+          'class',
+          'className',
+          'contentContainerClassName',
+        },
+        classFunctions = {
+          'tw',
+          'twMerge',
+          'twJoin',
+          'tw\\.[a-z-]+',
+          'clsx',
+          'cva',
+          'ctl',
+          'cn',
+        },
+      },
+    },
+  })
 end
 
 return M
