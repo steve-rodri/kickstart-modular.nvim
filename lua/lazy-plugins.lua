@@ -26,6 +26,7 @@ require('lazy').setup({
   -- require 'custom.plugins.catppuccin',
   require 'custom.plugins.colorizer',
   require 'custom.plugins.cmdline',
+  require 'custom.plugins.file-operations',
   require 'custom.plugins.dadbod',
   require 'custom.plugins.dashboard',
   require 'custom.plugins.lab',
