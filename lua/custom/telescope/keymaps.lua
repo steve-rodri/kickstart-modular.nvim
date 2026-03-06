@@ -20,6 +20,7 @@ vim.keymap.set('n', '<leader>sC', builtin.commands, { desc = '[C]ommands' })
 vim.keymap.set('n', '<leader>sm', '<cmd>Telescope media_files<cr>', { desc = '[m]edia' })
 vim.keymap.set('n', '<leader>se', '<cmd>Telescope emoji<cr>', { desc = '[e]moji' })
 vim.keymap.set('n', '<leader>sD', '<cmd>Telescope dap<cr>', { desc = '[D]ap' })
+vim.keymap.set('n', '<leader>sT', '<cmd>TodoTelescope<cr>', { desc = '[T]odo comments' })
 
 -- Slightly advanced example of overriding default behavior and theme
 vim.keymap.set('n', '<leader>/', function()
