@@ -1,5 +1,5 @@
--- local tsjs = { 'biome', 'prettier', 'prettierd' }
-local tsjs = { 'prettier', 'prettierd' }
+local tsjs = { 'oxfmt', 'biome', 'biome-organize-imports', 'prettier', 'prettierd' }
+-- local tsjs = { 'prettier', 'prettierd' }
 
 return {
   { -- Autoformat
@@ -45,20 +45,32 @@ return {
           table.insert(formatters, 1, 'mdslw')
           return formatters
         end,
-        yaml = function()
-          local formatters = {}
-          if tsjs then
-            for _, v in ipairs(tsjs) do
-              table.insert(formatters, v)
-            end
-          end
-          table.insert(formatters, 1, 'yamlfmt')
-          return formatters
-        end,
+        yaml = tsjs,
         sql = { 'sql-formatter' },
         sh = { 'beautysh' },
         zsh = { 'beautysh' },
         ['*'] = { 'codespell' },
+      },
+
+      formatters = {
+        oxfmt = {
+          require_cwd = true,
+        },
+        biome = {
+          require_cwd = true,
+        },
+        ['biome-organize-imports'] = {
+          require_cwd = true,
+        },
+        prettierd = {
+          require_cwd = true,
+        },
+        prettier = {
+          require_cwd = true,
+        },
+        codespell = {
+          require_cwd = true,
+        },
       },
     },
   },
