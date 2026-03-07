@@ -51,6 +51,16 @@ local function setup_eslint(client, buf)
   end
 end
 
+-- Setup Oxlint-specific functionality
+local function setup_oxlint(client, buf)
+  if client.name == 'oxlint' then
+    vim.api.nvim_create_autocmd('BufWritePre', {
+      buffer = buf,
+      command = 'LspOxlintFixAll',
+    })
+  end
+end
+
 M.setup = function()
   vim.api.nvim_create_autocmd('LspAttach', {
     group = vim.api.nvim_create_augroup('kickstart-lsp-attach', { clear = true }),
@@ -67,6 +77,7 @@ M.setup = function()
       setup_document_highlight(client, event.buf)
       setup_inlay_hints(client, event.buf)
       setup_eslint(client, event.buf)
+      setup_oxlint(client, event.buf)
     end,
   })
 end

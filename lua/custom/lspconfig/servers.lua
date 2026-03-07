@@ -18,6 +18,8 @@ M.setup = function()
     },
   }
 
+  vim.lsp.enable('oxlint')
+
   -- Configure Tailwind CSS LSP with enhanced class function support for cn/clsx
   vim.lsp.config('tailwindcss', {
     settings = {
