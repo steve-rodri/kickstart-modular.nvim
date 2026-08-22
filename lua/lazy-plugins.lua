@@ -29,6 +29,7 @@ require('lazy').setup({
   require 'custom.plugins.file-operations',
   require 'custom.plugins.dadbod',
   require 'custom.plugins.dashboard',
+  require 'custom.plugins.html-css',
   require 'custom.plugins.lab',
   -- require 'custom.plugins.lualine',
   require 'custom.plugins.neoscroll',

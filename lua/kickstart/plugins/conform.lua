@@ -1,6 +1,11 @@
 local tsjs = { 'oxfmt', 'biome', 'biome-organize-imports', 'prettier', 'prettierd' }
 -- local tsjs = { 'prettier', 'prettierd' }
 
+-- Markup and stylesheets go through prettier only: oxfmt is JS-only, and biome
+-- has no .astro parser. conform resolves prettier out of the project's
+-- node_modules, so prettier-plugin-astro loads on its own.
+local markup = { 'prettier', 'prettierd' }
+
 return {
   { -- Autoformat
     'stevearc/conform.nvim',
@@ -30,6 +35,10 @@ return {
 
       formatters_by_ft = {
         lua = { 'stylua' },
+        astro = markup,
+        css = markup,
+        scss = markup,
+        html = markup,
         javascript = tsjs,
         javascriptreact = tsjs,
         typescript = tsjs,

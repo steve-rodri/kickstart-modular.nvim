@@ -1,3 +1,5 @@
+local web = require 'custom.lspconfig.web'
+
 local M = {}
 
 M.setup = function()
@@ -5,6 +7,8 @@ M.setup = function()
 
   require('mason-tool-installer').setup {
     ensure_installed = {
+      'css-lsp',
+      'emmet-language-server',
       'lua_ls',
       'stylua',
       'tailwindcss-language-server',
@@ -18,7 +22,9 @@ M.setup = function()
     },
   }
 
-  vim.lsp.enable('oxlint')
+  vim.lsp.enable 'oxlint'
+
+  web.setup()
 
   -- Configure Tailwind CSS LSP with enhanced class function support for cn/clsx
   vim.lsp.config('tailwindcss', {
@@ -30,6 +36,7 @@ M.setup = function()
           'contentContainerClassName',
         },
         classFunctions = {
+          'tv',
           'tw',
           'twMerge',
           'twJoin',
