@@ -24,7 +24,6 @@ function M.setupSources()
     { name = 'nvim_lsp' },
     { name = 'luasnip' },
     { name = 'path' },
-    { name = 'codeium' },
     { name = 'vim-dadbod-completion' },
     { name = 'supermaven' },
   }

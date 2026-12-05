@@ -10,7 +10,6 @@ return {
 
   -- AI/LLM
   'supermaven-inc/supermaven-nvim',
-  require 'custom.completion.dependencies.codeium',
 
   -- sql completion
   'kristijanhusak/vim-dadbod-completion',
